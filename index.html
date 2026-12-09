@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>الراقی — Al-Raqi</title>
+  <title>الراقی — روحانی رہنمائی و شفاء</title>
+  <link rel="icon" type="image/png" href="https://alraqi-app.github.io/shifa/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
@@ -14,74 +15,99 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(160deg, #062a1f 0%, #0b1c3d 100%);
+      background: linear-gradient(160deg, #042f22 0%, #091d42 100%);
       font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
       padding: 20px;
-      color: #ffffff;
     }
     .portal-card {
-      width: min(94vw, 420px);
+      width: min(92vw, 390px);
       background: #ffffff;
       color: #000000;
-      border-radius: 22px;
+      border-radius: 24px;
       border: 3px solid #d4af37;
-      padding: 28px 22px;
+      padding: 26px 20px 22px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-    .portal-logo {
-      width: 84px;
-      height: 84px;
+    .portal-logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
       border-radius: 50%;
       border: 3px solid #d4af37;
       background: #064e3b;
-      color: #facc15;
+      padding: 3px;
+      box-shadow: 0 8px 22px rgba(6, 78, 59, 0.28);
+      overflow: hidden;
+    }
+    .portal-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .portal-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: #000000;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+    .portal-subtitle {
+      display: inline-block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #065f46;
+      background: #fef3c7;
+      border: 1.5px solid #d4af37;
+      border-radius: 999px;
+      padding: 3px 16px;
+      margin-bottom: 20px;
+    }
+    .portal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .portal-btn {
+      flex: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-    .portal-title {
-      font-size: 1.9rem;
-      font-weight: 800;
-      color: #000000;
-      margin-bottom: 24px;
-    }
-    .portal-btn {
-      display: block;
-      width: 100%;
-      padding: 16px 18px;
-      border-radius: 14px;
-      font-size: 1.25rem;
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-size: 1.02rem;
       font-weight: 800;
       text-decoration: none;
-      margin-bottom: 14px;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .portal-btn:active { transform: scale(0.98); }
+    .portal-btn:active { transform: scale(0.97); }
     .btn-sail {
       background: linear-gradient(135deg, #065f46, #047857);
       color: #ffffff;
       border: 2px solid #d4af37;
-      box-shadow: 0 8px 20px rgba(6, 95, 70, 0.35);
+      box-shadow: 0 6px 16px rgba(6, 95, 70, 0.3);
     }
     .btn-mualij {
       background: linear-gradient(135deg, #0f295c, #1e3a8a);
       color: #ffffff;
       border: 2px solid #d4af37;
-      box-shadow: 0 8px 20px rgba(15, 41, 92, 0.35);
-      margin-bottom: 0;
+      box-shadow: 0 6px 16px rgba(15, 41, 92, 0.3);
     }
   </style>
 </head>
 <body>
   <div class="portal-card">
-    <div class="portal-logo">ر</div>
+    <div class="portal-logo-wrap">
+      <img src="https://alraqi-app.github.io/shifa/icon-192.png" alt="الراقی" onerror="this.onerror=null;this.src='https://alraqi-app.github.io/Al-raqi/icon-192.png';">
+    </div>
     <div class="portal-title">الراقی</div>
-    <a id="btnSail" class="portal-btn btn-sail" href="https://alraqi-app.github.io/shifa/">برائے سائلین</a>
-    <a id="btnMualij" class="portal-btn btn-mualij" href="https://alraqi-app.github.io/Al-raqi/">برائے معالجین</a>
+    <div class="portal-subtitle">روحانی رہنمائی و شفاء</div>
+    <div class="portal-actions">
+      <a id="btnSail" class="portal-btn btn-sail" href="https://alraqi-app.github.io/shifa/">برائے سائلین</a>
+      <a id="btnMualij" class="portal-btn btn-mualij" href="https://alraqi-app.github.io/Al-raqi/">برائے معالجین</a>
+    </div>
   </div>
   <script>
     (function () {
