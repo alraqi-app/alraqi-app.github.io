@@ -2,44 +2,167 @@
 <html lang="ur" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#031d17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>الراقی — روحانی رہنمائی و شفاء</title>
   <link rel="icon" type="image/png" href="https://alraqi-app.github.io/shifa/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold-light: #fae49c;
+      --gold-main: #d4af37;
+      --gold-dark: #a67c1e;
+      --emerald-deep: #031e18;
+      --emerald-mid: #064e3b;
+      --emerald-bright: #057a55;
+      --navy-deep: #071733;
+      --navy-mid: #0f2b5e;
+      --navy-bright: #1b4591;
+      --text-light: #f8fafc;
+      --text-muted: rgba(241, 245, 249, 0.74);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(160deg, #042f22 0%, #091d42 100%);
+      padding: 22px 16px;
       font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
-      padding: 20px;
+      color: var(--text-light);
+      background-color: #031b16;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(6, 120, 87, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 84% 85%, rgba(20, 62, 138, 0.38) 0%, transparent 52%),
+        radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.1) 0%, transparent 55%),
+        linear-gradient(155deg, #021712 0%, #05261f 45%, #071936 100%);
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* ہلکا اسلامی جیومیٹرک بیک گراؤنڈ پیٹرن */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.065;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.9'%3E%3Cpath d='M40 4L50.5 29.5L76 40L50.5 50.5L40 76L29.5 50.5L4 40L29.5 29.5Z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+    }
+
+    .portal-shell {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 420px);
+      animation: cardEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     .portal-card {
-      width: min(92vw, 390px);
-      background: #ffffff;
-      color: #000000;
-      border-radius: 24px;
-      border: 3px solid #d4af37;
-      padding: 26px 20px 22px;
+      position: relative;
+      background: linear-gradient(168deg, rgba(6, 36, 30, 0.86) 0%, rgba(7, 25, 48, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 28px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      padding: 28px 22px 24px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-    .portal-logo-wrap {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      border: 3px solid #d4af37;
-      background: #064e3b;
-      padding: 3px;
-      box-shadow: 0 8px 22px rgba(6, 78, 59, 0.28);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 1px 0 rgba(250, 228, 156, 0.25) inset;
       overflow: hidden;
     }
+
+    /* کارڈ کے اوپر ہلکی سنہری روشنی */
+    .portal-card::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* اندرونی نفیس بارڈر فریم */
+    .portal-card::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 21px;
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      pointer-events: none;
+    }
+
+    .bismillah {
+      position: relative;
+      z-index: 1;
+      font-family: 'Amiri', serif;
+      font-size: 1.02rem;
+      letter-spacing: 0.4px;
+      color: rgba(250, 228, 156, 0.86);
+      margin-bottom: 14px;
+    }
+
+    /* مونوگرام فریم */
+    .portal-logo-stage {
+      position: relative;
+      z-index: 1;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portal-logo-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        rgba(212, 175, 55, 0.18),
+        rgba(250, 228, 156, 0.85),
+        rgba(212, 175, 55, 0.2),
+        rgba(250, 228, 156, 0.85),
+        rgba(212, 175, 55, 0.18)
+      );
+      padding: 2.5px;
+      box-shadow:
+        0 0 32px rgba(212, 175, 55, 0.25),
+        0 12px 26px rgba(0, 0, 0, 0.45);
+      animation: subtleGlow 4.5s ease-in-out infinite;
+    }
+
+    .portal-logo-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #04281f;
+      padding: 4px;
+      overflow: hidden;
+    }
+
     .portal-logo-wrap img {
       width: 100%;
       height: 100%;
@@ -47,68 +170,339 @@
       border-radius: 50%;
       display: block;
     }
+
+    /* عنوان اور ذیلی عنوان */
     .portal-title {
-      font-size: 1.95rem;
-      font-weight: 800;
-      color: #000000;
-      line-height: 1.45;
-      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2rem, 7.5vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.9;
+      padding: 0 8px;
+      background: linear-gradient(180deg, #fff7d6 0%, #edd074 52%, #c5962c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+      margin-bottom: 2px;
     }
-    .portal-subtitle {
-      display: inline-block;
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: #065f46;
-      background: #fef3c7;
-      border: 1.5px solid #d4af37;
-      border-radius: 999px;
-      padding: 3px 16px;
-      margin-bottom: 20px;
-    }
-    .portal-actions {
+
+    .subtitle-wrap {
+      position: relative;
+      z-index: 1;
       display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-    .portal-btn {
-      flex: 1;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 10px;
-      border-radius: 12px;
-      font-size: 1.02rem;
-      font-weight: 800;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .subtitle-line {
+      height: 1px;
+      width: 34px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.75), transparent);
+    }
+
+    .portal-subtitle {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.9;
+      color: var(--gold-light);
+    }
+
+    .portal-guide {
+      position: relative;
+      z-index: 1;
+      font-size: 0.84rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* دونوں ایپلیکیشن کے بٹن */
+    .portal-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .portal-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 18px;
       text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      color: #ffffff;
+      text-align: right;
+      overflow: hidden;
+      touch-action: manipulation;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease;
     }
-    .portal-btn:active { transform: scale(0.97); }
+
+    /* بٹن پر ہلکی شمر لہر */
+    .portal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%);
+      transform: translateX(120%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
+
+    .portal-btn:hover::before {
+      transform: translateX(-120%);
+    }
+
+    .portal-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .portal-btn:active {
+      transform: scale(0.98);
+    }
+
     .btn-sail {
-      background: linear-gradient(135deg, #065f46, #047857);
-      color: #ffffff;
-      border: 2px solid #d4af37;
-      box-shadow: 0 6px 16px rgba(6, 95, 70, 0.3);
+      background: linear-gradient(135deg, #054a37 0%, #076b4f 52%, #0a8260 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.58);
+      box-shadow:
+        0 10px 24px rgba(3, 56, 42, 0.48),
+        0 1px 0 rgba(255, 255, 255, 0.14) inset;
     }
+
+    .btn-sail:hover {
+      border-color: var(--gold-light);
+      box-shadow:
+        0 14px 30px rgba(5, 110, 80, 0.45),
+        0 0 18px rgba(212, 175, 55, 0.18);
+    }
+
     .btn-mualij {
-      background: linear-gradient(135deg, #0f295c, #1e3a8a);
+      background: linear-gradient(135deg, #0c224a 0%, #153673 52%, #1d4996 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.58);
+      box-shadow:
+        0 10px 24px rgba(9, 27, 63, 0.52),
+        0 1px 0 rgba(255, 255, 255, 0.14) inset;
+    }
+
+    .btn-mualij:hover {
+      border-color: var(--gold-light);
+      box-shadow:
+        0 14px 30px rgba(21, 56, 120, 0.5),
+        0 0 18px rgba(212, 175, 55, 0.18);
+    }
+
+    .btn-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(250, 228, 156, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) inset;
+    }
+
+    .btn-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--gold-light);
+    }
+
+    .btn-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-title {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.85;
       color: #ffffff;
-      border: 2px solid #d4af37;
-      box-shadow: 0 6px 16px rgba(15, 41, 92, 0.3);
+    }
+
+    .btn-desc {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 400;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .btn-arrow {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(250, 228, 156, 0.26);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .portal-btn:hover .btn-arrow {
+      transform: translateX(-4px);
+      background: rgba(212, 175, 55, 0.22);
+    }
+
+    .btn-arrow svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold-light);
+    }
+
+    /* فوٹر */
+    .portal-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      line-height: 1.8;
+      color: rgba(250, 228, 156, 0.65);
+    }
+
+    .footer-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold-main);
+      opacity: 0.75;
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes subtleGlow {
+      0%, 100% {
+        box-shadow: 0 0 26px rgba(212, 175, 55, 0.22), 0 12px 26px rgba(0, 0, 0, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 38px rgba(212, 175, 55, 0.4), 0 14px 30px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    @media (max-width: 360px) {
+      .portal-card {
+        padding: 22px 15px 20px;
+      }
+      .portal-logo-stage {
+        width: 108px;
+        height: 108px;
+      }
+      .portal-btn {
+        padding: 11px 13px;
+        gap: 11px;
+      }
+      .btn-icon {
+        width: 42px;
+        height: 42px;
+      }
+      .btn-title {
+        font-size: 1.08rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="portal-card">
-    <div class="portal-logo-wrap">
-      <img src="https://alraqi-app.github.io/shifa/icon-192.png" alt="الراقی" onerror="this.onerror=null;this.src='https://alraqi-app.github.io/Al-raqi/icon-192.png';">
-    </div>
-    <div class="portal-title">الراقی</div>
-    <div class="portal-subtitle">روحانی رہنمائی و شفاء</div>
-    <div class="portal-actions">
-      <a id="btnSail" class="portal-btn btn-sail" href="https://alraqi-app.github.io/shifa/">برائے سائلین</a>
-      <a id="btnMualij" class="portal-btn btn-mualij" href="https://alraqi-app.github.io/Al-raqi/">برائے معالجین</a>
-    </div>
-  </div>
+  <main class="portal-shell">
+    <section class="portal-card" aria-label="الراقی پورٹل">
+      <div class="bismillah">بِسْمِ اللّٰہِ الرَّحْمٰنِ الرَّحِیْمِ</div>
+
+      <div class="portal-logo-stage">
+        <div class="portal-logo-ring">
+          <div class="portal-logo-wrap">
+            <img
+              src="logo.png"
+              alt="الراقی مونوگرام"
+              onerror="if(!this.dataset.f1){this.dataset.f1=1;this.src='https://alraqi-app.github.io/shifa/icon-192.png';}else if(!this.dataset.f2){this.dataset.f2=1;this.src='https://alraqi-app.github.io/Al-raqi/icon-192.png';}"
+            >
+          </div>
+        </div>
+      </div>
+
+      <h1 class="portal-title">الراقی</h1>
+
+      <div class="subtitle-wrap">
+        <span class="subtitle-line" aria-hidden="true"></span>
+        <span class="portal-subtitle">روحانی رہنمائی و شفاء</span>
+        <span class="subtitle-line" aria-hidden="true"></span>
+      </div>
+
+      <p class="portal-guide">آگے بڑھنے کے لیے متعلقہ پورٹل کا انتخاب فرمائیں</p>
+
+      <nav class="portal-actions" aria-label="ایپلیکیشن لنکس">
+        <a id="btnSail" class="portal-btn btn-sail" href="https://alraqi-app.github.io/shifa/">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              <path d="M19 3v4"/>
+              <path d="M21 5h-4"/>
+            </svg>
+          </span>
+          <span class="btn-text">
+            <span class="btn-title">برائے سائلین</span>
+            <span class="btn-desc">روحانی رہنمائی، دم و وظائف اور شفاء پورٹل</span>
+          </span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </span>
+        </a>
+
+        <a id="btnMualij" class="portal-btn btn-mualij" href="https://alraqi-app.github.io/Al-raqi/">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+              <path d="M12 8v6"/>
+              <path d="M9 11h6"/>
+            </svg>
+          </span>
+          <span class="btn-text">
+            <span class="btn-title">برائے معالجین</span>
+            <span class="btn-desc">تشخیص، ریکارڈ اور معالج مینجمنٹ پینل</span>
+          </span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </span>
+        </a>
+      </nav>
+
+      <footer class="portal-footer">
+        <span>الراقی آفیشل پورٹل</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>مستند روحانی نظام</span>
+      </footer>
+    </section>
+  </main>
+
   <script>
     (function () {
       var qs = window.location.search || '';
