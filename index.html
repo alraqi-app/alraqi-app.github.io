@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الراقی — Al-Raqi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #062a1f 0%, #0b1c3d 100%);
+      font-family: 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
+      padding: 20px;
+      color: #ffffff;
+    }
+    .portal-card {
+      width: min(94vw, 420px);
+      background: #ffffff;
+      color: #000000;
+      border-radius: 22px;
+      border: 3px solid #d4af37;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .portal-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 3px solid #d4af37;
+      background: #064e3b;
+      color: #facc15;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .portal-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #000000;
+      margin-bottom: 24px;
+    }
+    .portal-btn {
+      display: block;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 14px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-decoration: none;
+      margin-bottom: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .portal-btn:active { transform: scale(0.98); }
+    .btn-sail {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      border: 2px solid #d4af37;
+      box-shadow: 0 8px 20px rgba(6, 95, 70, 0.35);
+    }
+    .btn-mualij {
+      background: linear-gradient(135deg, #0f295c, #1e3a8a);
+      color: #ffffff;
+      border: 2px solid #d4af37;
+      box-shadow: 0 8px 20px rgba(15, 41, 92, 0.35);
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-card">
+    <div class="portal-logo">ر</div>
+    <div class="portal-title">الراقی</div>
+    <a id="btnSail" class="portal-btn btn-sail" href="https://alraqi-app.github.io/shifa/">برائے سائلین</a>
+    <a id="btnMualij" class="portal-btn btn-mualij" href="https://alraqi-app.github.io/Al-raqi/">برائے معالجین</a>
+  </div>
+  <script>
+    (function () {
+      var qs = window.location.search || '';
+      if (qs) {
+        var s = document.getElementById('btnSail');
+        if (s) s.href = 'https://alraqi-app.github.io/shifa/' + qs;
+      }
+    })();
+  </script>
+</body>
+</html>
